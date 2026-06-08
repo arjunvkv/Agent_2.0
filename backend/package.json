@@ -1,0 +1,19 @@
+{
+  "name": "proxima-ide-backend",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "ws": "^8.18.0",
+    "axios": "^1.7.0",
+    "chokidar": "^4.0.3",
+    "node-pty": "^1.1.0",
+    "sql.js": "^1.14.1",
+    "lru-cache": "^11.5.0",
+    "fast-json-stringify": "^5.16.0"
+  }
+}

@@ -1,0 +1,170 @@
+# Proxima-Agent-Plan.txt
+## Decoupled High-Velocity Agentic Architecture: Next.js + Node.js Evolution
+
+This document defines the finalized blueprint for an autonomous, web-managed software engineering lifecycle. By completely removing the OpenCode TUI desktop sandbox, the system establishes a highly optimized, decoupled execution loop. A local **LLM Mediator** orchestrates reasoning, **Proxima** acts as the high-context cloud brain, **Node.js** handles the local workspace runtime and system operations[cite: 1], and a **Next.js Web Application** serves as the real-time front-end control interface[cite: 1].
+
+---
+
+## 1. Architectural Topology
+
+The system operates via a decoupled execution loop over optimized local networks. The Node.js Orchestrator replaces the legacy Python proxy layer[cite: 1], directly running the system's file manipulation, memory checkpointer, and WebSockets servers, bypassing web-sandbox guardrails[cite: 1].
+
+              ┌───────────────────────────────────┐
+              │      Next.js Web Frontend         │
+              └───────────────────────────────────┘
+                │                               ▲
+   User Prompt  │                               │ Real-Time Socket Streams
+   (POST API)   ▼                               │ (Diffs + Conversational Logs)
+              ┌───────────────────────────────────┐
+              │    Node.js Orchestrator (:8080)   │
+              │   ┌─────────────────────────────┐ │
+              │   │ Phase 1: Context Enrichment │ │
+              │   │ Phase 3: Action Execution   │ │
+              │   │ Phase 4: Automated Repair   │ │
+              │   └─────────────────────────────┘ │
+              └───────────────────────────────────┘
+                │                               ▲
+ 1. Raw Prompt  │                               │ 2. Strategic Text
+ (No API Tools) ▼                               │    Blueprint
+              ┌───────────────────────────────────┐
+              │ Proxima API Gate (:3210 / :19222) │
+              └───────────────────────────────────┘
+                │                               ▲
+                ▼                               │
+     ┌──────────────────┐               ┌──────────────────┐
+     │ ChatGPT / Claude │               │ Gemini / Perplex │
+     └──────────────────┘               └──────────────────┘
+                        [Cloud Planners]
+                                │
+                                ▼ (Raw Text Strategy Essay)
+              ┌───────────────────────────────────┐
+              │    Node.js Orchestrator (:8080)   │
+              └───────────────────────────────────┘
+                │                               ▲
+3. Intercepted   │                               │ 4. Speculative Streaming
+   Raw Strategy  ▼                               │    Deterministic JSON
+              ┌───────────────────────────────────┐
+              │  Local LLM Mediator Engine (:8081)│◄── Qwen 2.5 Coder
+              └───────────────────────────────────┘
+                │
+                ▼ [JSON Execution Manifest]
+              ┌───────────────────────────────────┐
+              │  Node.js Memory Checkpoint Mgr    │
+              │  • Virtual RAM FS backups         │
+              │  • /dev/shm/{path}.{n}.bak        │
+              │  • Non-blocking parallel rollback │
+              └───────────────────────────────────┘
+                │
+                ▼ [Verified / Unverified Tagging]
+              ┌───────────────────────────────────┐
+              │   Workspace OS Subsystem Worker   │
+              │  • Parallel child_process writes  │
+              │  • Concurrent inline validation   │
+              │  • Deferred global test suites    │
+              │  • Progress stream → Next.js UI   │
+              └───────────────────────────────────┘
+                │                               ▲
+                │  On global test failure:      │
+                │  Selective rollback:          │
+                │    KEEP verified mutations    │
+                │    REVERT unverified/failed   │
+                │  Send structured feedback     │
+                │  back to Mediator -> Proxima  │
+                └───────────────────────────────┘
+
+---
+
+## 2. Core Component Definitions & Roles
+
+*   **The Main Agent / Mediator (Local LLM):** Running locally on port 8081 (driven by Qwen 2.5 Coder)[cite: 1]. It serves as the central switchboard and system translator. It structures the initial user inputs, routes requests to Proxima, streams and parses Proxima’s text strategies into machine commands[cite: 1], evaluates execution failures, generates automated loop instructions, and produces the final execution summary.
+*   **The Brain (Proxima Cloud Models):** Accessed through the Proxima API Gate[cite: 1]. It handles deep context structural reasoning and architectural plan creation, emitting clear text instruction essays[cite: 1]. It remains completely decoupled from terminal execution tasks for maximum safety[cite: 1].
+*   **The Frontend Application (Next.js):** The centralized user interface that completely decouples the workflow from OpenCode[cite: 1]. It uses WebSockets to display the entire multi-turn conversation history, live interaction steps passing between the Mediator and Proxima, real-time file diffs, and validation outputs.
+*   **The Core Orchestrator (Node.js):** Replaces the Python proxy layer[cite: 1]. It runs the workspace filesystem, governs structural file writes, processes parallel bash executions, houses the in-memory Checkpoint Manager, and pipes high-velocity binary data streams directly to the Next.js UI.
+
+---
+
+## 3. High-Velocity Multi-Turn Lifecycle & Self-Healing Loop
+
+### Phase 1: Context Enrichment & High-Speed Routing
+1. The user inputs a feature request or bug report into the **Next.js Frontend**, which sends a POST request to the **Node.js Orchestrator**.
+2. The Node.js layer instantly executes a repository scan, gathers matching file components, reads context patterns, and packages them cleanly into the user prompt[cite: 1].
+3. The **Local LLM Mediator** receives this context bundle, structures the developer prompt, and pushes it through the **Proxima API Gate** to the high-context cloud models[cite: 1].
+4. Every text token and payload step is streamed simultaneously to the Next.js frontend conversation logs.
+
+### Phase 2: Interception & Speculative Compilation
+1. Proxima processes the prompt across its cloud-level reasoning context and streams back a multi-file structural refactoring strategy text blueprint[cite: 1].
+2. The Node.js Orchestrator intercepts this plain text stream and pipes it directly into the **Local LLM Mediator** (port 8081)[cite: 1].
+3. Driven by a strict system prompt layout, the Mediator processes the raw text essay stream and translates it into a structured machine-readable JSON execution manifest array[cite: 1].
+4. Both the conversational text strategy from Proxima and the compiled JSON blueprint from the Mediator are rendered side-by-side on the Next.js frontend application.
+
+### Phase 3: Ultra-Fast Checkpointed Execution & Performance Tuning
+To eliminate standard agent I/O performance bottlenecks, execution follows a parallel, memory-mapped pipeline:
+1. **Virtual Workspace Storage:** Before mutating a file, the Node.js Checkpoint Manager copies the original file state into a RAM-mapped virtual filesystem buffer (`/dev/shm/checkpoints/` or an in-memory `memfs` structure). This eliminates slow physical disk writes during intermediate steps.
+2. **Speculative Execution Streaming:** Node.js uses an incremental stream parser to read the Local LLM Mediator's JSON array output *as it is being generated token-by-token*. Node.js extracts the first complete action object in the array and immediately executes it while the LLM is still generating subsequent code actions down the line.
+3. **Parallel Batch Validation:** 
+    *   **`write` actions:** Node.js writes the text mutations directly to disk. If independent file changes are marked under a mutual `parallel_group_id`, Node.js triggers their isolated validation commands simultaneously across multiple CPU cores using asynchronous `child_process` execution.
+    *   **State Flagging:** Based on exit codes, actions are tagged as `VERIFIED` (passed validation), `FAILED` (errored out and restored), or `UNVERIFIED` (no validation command provided)[cite: 1].
+    *   **`test` actions:** Actions marked with `"phase": "final"` are held back and deferred to run only when the immediate workspace mutations conclude[cite: 1].
+4. Minimistic structural string diff patches and execution logs stream live via WebSockets to the Next.js tracking panel.
+
+### Phase 4: Automated Testing & Selective Rollback Feedback Loop
+1. Once all inline file mutations settle, Node.js triggers the global verification test suite commands (e.g., `pytest`)[cite: 1].
+2. **Decision Tree Evaluation Layer:**
+    *   **If ALL Global Tests Pass:** Node.js flushes the virtual checkpoint store[cite: 1]. The local LLM Mediator consumes the final passing state, creates an optimization overview summary, and finishes the execution run. **The loop terminates successfully.**
+    *   **If Global Tests Fail:** Node.js triggers a targeted **Selective Rollback** routine[cite: 1]:
+        *   **KEEP:** All modifications explicitly verified during early inline passes remain untouched on disk[cite: 1].
+        *   **REVERT:** All files impacted by `UNVERIFIED` or `FAILED` items are instantly restored to their original states from the virtual RAM checkpoint store, preventing the loss of partial working solutions[cite: 1].
+3. **Loop Feedback Construction:** Node.js packages the terminal error logs, the exact list of verified successes, the rollback failures, and the workspace `git diff` into a structured JSON payload[cite: 1].
+4. **Automated Retry Injection:** The Local LLM Mediator processes this failure context block and converts it into a precise peer-instruction text payload:
+    > *"Actions 1 and 2 passed successfully and are verified. Action 3 failed with the following traceback: [Error Log]. Keep the changes in files 1 and 2 intact, and rewrite the strategy solely to fix the errors inside file 3."*[cite: 1]
+5. The Mediator automatically pushes this payload back into **Phase 1** to query Proxima again[cite: 1]. The loop repeats without manual user intervention until the workspace tests evaluate cleanly.
+
+### Phase 5: MCP Verification & Final Mediator Summary
+1. When a loop iteration achieves a complete test suite pass, Node.js invokes the local **Proxima MCP Server**.
+2. The MCP interface validates that the final workspace filesystem state fully aligns with structural system requirements.
+3. Upon receiving the MCP validation sign-off, the **Local LLM Mediator** analyzes the cumulative historical conversation logs of the whole multi-turn run.
+4. The Mediator designs a comprehensive conversational summary detailing the total iterative turns, files successfully modified, and issues resolved during the automatic retry turns.
+5. This final summary is rendered as the concluding agent state on the Next.js frontend UI, safely closing out the execution session.
+
+---
+
+## 4. High-Velocity JSON Action Manifest Schema
+
+The Local LLM Mediator converts conversational text strategies into this execution manifest schema. Actions tagged under the same `parallel_group_id` bypass the sequential queue and are processed by Node.js simultaneously across available CPU cores:
+
+```json
+{
+  "session_id": "agent_session_2026_06_07_001",
+  "execution_mode": "ULTRA_FAST_PARALLEL",
+  "actions": [
+    {
+      "action_id": "act_01",
+      "action": "write",
+      "path": "src/signals/jpy.py",
+      "content": "def calculate_jpy_momentum(): ...",
+      "verify": "python -c \"import src.signals.jpy\"",
+      "parallel_group_id": "group_alpha"
+    },
+    {
+      "action_id": "act_02",
+      "action": "write",
+      "path": "src/signals/eur.py",
+      "content": "def calculate_eur_momentum(): ...",
+      "verify": "python -c \"import src.signals.eur\"",
+      "parallel_group_id": "group_alpha"
+    },
+    {
+      "action_id": "act_03",
+      "action": "bash",
+      "command": "npm run build --prefix frontend/",
+      "phase": "runtime"
+    },
+    {
+      "action_id": "act_04",
+      "action": "test",
+      "command": "pytest src/tests/",
+      "phase": "final"
+    }
+  ]
+}
+5. Next.js Frontend Real-Time Stream MappingTo maintain full visibility over the decoupled, self-healing architecture, the Next.js frontend tracks and renders specific incoming WebSocket event channels:Orchestrator Event SourceNext.js Frontend UI Component TargetVisual Rendering Strategymediator:prompt:streamLeft Side Panel: Conversation MonitorReal-time markdown chat stream showing Mediator thought processes and prompt routing.proxima:response:streamCenter Panel: Brain Output MonitorReal-time textual streaming of raw planning essays from Proxima cloud architectures[cite: 1].workspace:execution:logRight Side Panel: System Runtime ConsoleMonospace logging feed displaying high-speed step status indicators ([VERIFIED], [REVERTED], [FAILED])[cite: 1].workspace:diff:streamCenter Bottom: Active Code InspectorHighlighted virtual DOM diff window showing precise workspace modifications on disk using minimal structural patches.mediator:summary:finalCompletion Modal Overlay ViewRich summary block containing files edited, iterations required, and final MCP validation badges.

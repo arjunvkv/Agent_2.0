@@ -1,0 +1,12 @@
+[project]
+name = "proxima-agent-2"
+version = "2.0.0"
+description = "Proxima Agent 2.0 — Decoupled High-Velocity Agentic System"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["."]
+
+[tool.pyright]
+include = ["shared", "backend"]

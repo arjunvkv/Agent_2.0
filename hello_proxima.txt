@@ -1,0 +1,30 @@
+# Proxima Strategy
+# Prompt: what did i ask before?
+
+Your most recent request before saying "hi" was:
+
+> **"Create a file called hello_proxima.txt with the content 'Proxima is working!'"**
+
+I created the file at:
+
+```text
+C:\Trading\Agent2.0\hello_proxima.txt
+```
+
+with the content:
+
+```text
+Proxima is working!
+```
+
+Before that, you repeatedly asked to create the same file with the content:
+
+```text
+Proxima Agent 2.0 is working!
+```
+
+and earlier you also asked me to create:
+
+- `hello.txt` containing `hello world`
+- `hello_test.txt` containing `Hello from Proxima Agent 2.0!`
+- `hostile-plan-critique-agent2.md` in `C:\Trading\Agent2.0\` multiple times.

@@ -1,0 +1,13 @@
+Starting test
+Calling Proxima...
+Got strategy (141 chars)
+Preview: The file has been successfully created at:
+
+```
+C:\Trading\Agent2.0\hello_proxim
+Calling Mediator/fallback...
+Manifest: 1 actions
+Executing actions...
+  act_01: write C:\Trading\Agent2.0\hello_proxima.txt state=VERIFIED
+File exists! Content: 'Proxima is working!'
+Done
